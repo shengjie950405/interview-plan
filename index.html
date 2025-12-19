@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>岗位真相实验室 - Agency vs In-house 拍摄计划</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#0a0a0a;color:#fff;line-height:1.7;padding-bottom:40px}
+.header{padding:32px 20px;text-align:center;background:linear-gradient(180deg,#1a0a1a,#0a0a0a);border-bottom:1px solid #333}
+.header .badge{display:inline-block;font-size:11px;letter-spacing:2px;color:#ff2442;background:rgba(255,36,66,0.15);padding:6px 14px;border-radius:20px;margin-bottom:12px}
+.header h1{font-size:22px;margin-bottom:8px;background:linear-gradient(135deg,#fff,#ff2442);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.header .subtitle{font-size:14px;color:#888}
+.header .collab{margin-top:16px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
+.header .collab .person{text-align:center}
+.header .collab .avatar{width:50px;height:50px;border-radius:50%;background:#222;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 6px;border:2px solid #ff2442}
+.header .collab .name{font-size:13px;font-weight:600}
+.header .collab .role{font-size:11px;color:#666}
+
+.concept{padding:20px;margin:20px 16px;background:linear-gradient(135deg,#1a1a2e,#0f0f1a);border-radius:16px;border:1px solid #333}
+.concept h2{font-size:16px;color:#ff2442;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.concept p{font-size:14px;color:#ccc;margin-bottom:10px}
+.concept .highlight{background:rgba(255,36,66,0.1);padding:12px;border-radius:10px;border-left:3px solid #ff2442;margin-top:12px}
+.concept .highlight strong{color:#ff2442;font-size:13px}
+
+.section{padding:20px 16px}
+.section-title{font-size:18px;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid #333;display:flex;align-items:center;gap:10px}
+.section-title .icon{font-size:24px}
+
+.guest-card{background:#151515;border-radius:16px;padding:20px;margin-bottom:20px;border:1px solid #252525}
+.guest-card h3{font-size:16px;margin-bottom:12px;color:#f9a825}
+.guest-card .exp{display:flex;flex-direction:column;gap:10px}
+.guest-card .exp-item{display:flex;gap:12px;align-items:flex-start}
+.guest-card .exp-item .dot{width:8px;height:8px;border-radius:50%;background:#ff2442;margin-top:6px;flex-shrink:0}
+.guest-card .exp-item .content{font-size:13px;color:#bbb}
+.guest-card .exp-item .company{color:#fff;font-weight:600}
+.guest-card .exp-item .title{color:#f9a825}
+
+.questions{background:#151515;border-radius:16px;padding:20px;margin-bottom:20px}
+.questions h3{font-size:15px;margin-bottom:16px;color:#00b4d8}
+.q-list{display:flex;flex-direction:column;gap:12px}
+.q-item{background:#1a1a1a;padding:14px;border-radius:10px;border-left:3px solid #ff2442}
+.q-item .q-num{font-size:11px;color:#ff2442;margin-bottom:4px}
+.q-item .q-text{font-size:14px;color:#fff;margin-bottom:6px}
+.q-item .q-note{font-size:12px;color:#888;font-style:italic}
+.q-item.highlight-q{border-left-color:#f9a825;background:linear-gradient(135deg,#1a1a0a,#1a1a1a)}
+.q-item.highlight-q .q-num{color:#f9a825}
+
+.scene{background:#151515;border-radius:16px;margin-bottom:16px;overflow:hidden;border:1px solid #252525}
+.scene-header{padding:16px;display:flex;align-items:center;gap:12px;cursor:pointer;background:#1a1a1a}
+.scene-header .scene-icon{font-size:32px}
+.scene-header .scene-info h3{font-size:15px;margin-bottom:2px}
+.scene-header .scene-info p{font-size:12px;color:#888}
+.scene-header .scene-tag{margin-left:auto;font-size:10px;padding:4px 10px;background:#ff2442;border-radius:6px}
+.scene-body{padding:16px;border-top:1px solid #252525}
+
+.shot{background:#0f0f0f;padding:14px;border-radius:10px;margin-bottom:12px}
+.shot-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px}
+.shot-header .shot-type{font-size:13px;font-weight:600;color:#f9a825}
+.shot-header .shot-device{font-size:10px;background:#333;padding:3px 10px;border-radius:6px}
+.shot-desc{font-size:13px;color:#ddd;margin-bottom:8px}
+.shot-questions{background:#1a0a1a;padding:10px;border-radius:8px;margin-top:10px}
+.shot-questions .label{font-size:11px;color:#ff2442;margin-bottom:6px}
+.shot-questions .q{font-size:12px;color:#ccc;margin-bottom:4px;padding-left:12px;position:relative}
+.shot-questions .q:before{content:"•";position:absolute;left:0;color:#ff2442}
+.shot-tip{margin-top:10px;padding:10px;background:#1a1a1a;border-left:3px solid #00b4d8;border-radius:0 8px 8px 0;font-size:12px;color:#aaa}
+
+.timeline{background:#151515;border-radius:16px;padding:20px;margin-bottom:20px}
+.timeline h3{font-size:15px;margin-bottom:16px;color:#f9a825}
+.timeline-item{display:flex;gap:12px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid #252525}
+.timeline-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.timeline-item .time{font-size:12px;color:#ff2442;width:60px;flex-shrink:0}
+.timeline-item .content{font-size:13px;color:#ccc}
+.timeline-item .content strong{color:#fff}
+
+.editing{background:#151515;border-radius:16px;padding:20px}
+.editing h3{font-size:15px;margin-bottom:16px;color:#00b4d8}
+.edit-item{background:#1a1a1a;padding:14px;border-radius:10px;margin-bottom:10px}
+.edit-item .label{font-size:12px;color:#f9a825;margin-bottom:6px}
+.edit-item .text{font-size:13px;color:#ccc}
+
+footer{text-align:center;padding:30px 16px;color:#444;font-size:12px;border-top:1px solid #1a1a1a;margin-top:30px}
+
+details summary{list-style:none}
+details summary::-webkit-details-marker{display:none}
+details[open] .scene-header{background:#252525}
+</style>
+</head>
+<body>
+
+<header class="header">
+<div class="badge">📹 蛋壳求职百科 · 岗位真相实验室</div>
+<h1>Agency vs In-house Marketing</h1>
+<div class="subtitle">墨西哥城特别篇 · 职场访谈 × 异国风景</div>
+<div class="collab">
+<div class="person">
+<div class="avatar">🎤</div>
+<div class="name">小金</div>
+<div class="role">主持/提问官</div>
+</div>
+<div class="person">
+<div class="avatar">👩‍💼</div>
+<div class="name">Annie</div>
+<div class="role">嘉宾</div>
+</div>
+</div>
+</header>
+
+<!-- 创意概念 -->
+<div class="concept">
+<h2>💡 创意概念</h2>
+<p><strong>反差叙事：</strong>在墨西哥城最震撼的风景下，聊最接地气的职场话题</p>
+<p><strong>视觉冲击：</strong>金字塔顶端 × 职业选择 / 火山脚下 × 职场转型</p>
+<p><strong>内容价值：</strong>帮助观众理解 Agency 和 In-house 的真实区别，辅助职业决策</p>
+<div class="highlight">
+<strong>一句话定位：</strong><br>
+"在两千年历史的金字塔上，聊聊现代打工人的职业岔路口"
+</div>
+</div>
+
+<!-- 嘉宾介绍 -->
+<section class="section">
+<h2 class="section-title"><span class="icon">👤</span>嘉宾背景</h2>
+<div class="guest-card">
+<h3>Annie · Marketing 资深从业者</h3>
+<div class="exp">
+<div class="exp-item">
+<div class="dot"></div>
+<div class="content">
+<span class="company">Publicis 阳狮集团</span><br>
+<span class="title">Director</span><br>
+5+ 年 Agency 经验，服务过多个国际品牌客户
+</div>
+</div>
+<div class="exp-item">
+<div class="dot" style="background:#f9a825"></div>
+<div class="content">
+<span class="company">P&G 宝洁</span><br>
+<span class="title">Senior Manager (In-house)</span><br>
+今年转型，从乙方跳到甲方视角
+</div>
+</div>
+</div>
+</div>
+
+<!-- 采访问题库 -->
+<div class="questions">
+<h3>📋 核心采访问题</h3>
+<div class="q-list">
+
+<div class="q-item highlight-q">
+<div class="q-num">开场破冰</div>
+<div class="q-text">先介绍一下自己？现在在做什么工作？</div>
+<div class="q-note">建议在轻松的场景，比如咖啡/路上拍摄</div>
+</div>
+
+<div class="q-item">
+<div class="q-num">Q1 · 转型动机</div>
+<div class="q-text">在阳狮做到 Director 了，为什么还要跳到甲方？</div>
+<div class="q-note">挖掘真实心路历程，不要官方回答</div>
+</div>
+
+<div class="q-item">
+<div class="q-num">Q2 · 核心区别</div>
+<div class="q-text">Agency 和 In-house 最本质的区别是什么？</div>
+<div class="q-note">一句话总结，适合做金句</div>
+</div>
+
+<div class="q-item highlight-q">
+<div class="q-num">Q3 · 日常对比 ⭐</div>
+<div class="q-text">在 Agency 的一天 vs 在 P&G 的一天，有什么不同？</div>
+<div class="q-note">最有内容的部分，可以多聊细节</div>
+</div>
+
+<div class="q-item">
+<div class="q-num">Q4 · 工作内容</div>
+<div class="q-text">Agency 做的事 vs In-house 做的事，scope 有什么区别？</div>
+<div class="q-note">帮观众理解两种角色的职责边界</div>
+</div>
+
+<div class="q-item">
+<div class="q-num">Q5 · 工作节奏</div>
+<div class="q-text">哪边更累？加班情况怎么样？</div>
+<div class="q-note">大家最关心的现实问题</div>
+</div>
+
+<div class="q-item">
+<div class="q-num">Q6 · 能力要求</div>
+<div class="q-text">做 Agency 和做 In-house，需要的核心能力一样吗？</div>
+<div class="q-note">帮观众判断自己适合哪边</div>
+</div>
+
+<div class="q-item">
+<div class="q-num">Q7 · 甲乙关系</div>
+<div class="q-text">以前当乙方的时候怎么看甲方？现在当甲方了，看法变了吗？</div>
+<div class="q-note">有趣的视角转换，可能有金句</div>
+</div>
+
+<div class="q-item">
+<div class="q-num">Q8 · 职业建议</div>
+<div class="q-text">什么样的人适合 Agency？什么样的人适合 In-house？</div>
+<div class="q-note">给观众明确的判断标准</div>
+</div>
+
+<div class="q-item highlight-q">
+<div class="q-num">Q9 · 收尾金句 ⭐</div>
+<div class="q-text">如果重新选，你还会先去 Agency 再转 In-house 吗？</div>
+<div class="q-note">适合在火山/金字塔顶拍摄的收尾问题</div>
+</div>
+
+<div class="q-item">
+<div class="q-num">彩蛋问题</div>
+<div class="q-text">给想入行 Marketing 的人一句话建议？</div>
+<div class="q-note">简短有力，适合做结尾</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- 拍摄场景规划 -->
+<section class="section">
+<h2 class="section-title"><span class="icon">🎬</span>场景拍摄规划</h2>
+
+<!-- Day 2 场景 -->
+<details class="scene" open>
+<summary>
+<div class="scene-header">
+<span class="scene-icon">🏺</span>
+<div class="scene-info">
+<h3>Day 2 · 特奥蒂瓦坎金字塔</h3>
+<p>亡灵大道 / 太阳金字塔顶 / 月亮金字塔前</p>
+</div>
+<span class="scene-tag">主场景</span>
+</div>
+</summary>
+<div class="scene-body">
+
+<div class="shot">
+<div class="shot-header">
+<span class="shot-type">场景A · 亡灵大道（行走采访）</span>
+<span class="shot-device">Pocket 3 跟拍</span>
+</div>
+<div class="shot-desc">两人并排走在亡灵大道上，边走边聊，远处金字塔作为背景</div>
+<div class="shot-questions">
+<div class="label">💬 适合的问题</div>
+<div class="q">• 先介绍一下自己？在 P&G 做什么？</div>
+<div class="q">• 之前在阳狮是什么角色？</div>
+<div class="q">• Agency 和 In-house 最本质的区别是什么？</div>
+</div>
+<div class="shot-tip">💡 边走边聊的形式更自然，可以有些即兴的手势指向金字塔</div>
+</div>
+
+<div class="shot">
+<div class="shot-header">
+<span class="shot-type">场景B · 太阳金字塔攀登中（休息点采访）</span>
+<span class="shot-device">手机固定</span>
+</div>
+<div class="shot-desc">在攀登中途的平台休息，坐下来面对面聊，背景是已爬的台阶和风景</div>
+<div class="shot-questions">
+<div class="label">💬 适合的问题</div>
+<div class="q">• 在阳狮做到 Director 了，为什么要跳槽？</div>
+<div class="q">• 哪边更累？加班情况怎么样？</div>
+</div>
+<div class="shot-tip">💡 利用攀登的疲惫感，自然带出"工作累不累"的话题，形成有趣关联</div>
+</div>
+
+<div class="shot" style="border:1px solid #ff2442">
+<div class="shot-header">
+<span class="shot-type">场景C · 太阳金字塔顶端 ⭐核心场景</span>
+<span class="shot-device">Pocket 3 + 手机多角度</span>
+</div>
+<div class="shot-desc">在金字塔最高点，360度壮观风景下进行核心访谈</div>
+<div class="shot-questions">
+<div class="label">💬 适合的问题（重头戏）</div>
+<div class="q">• Agency 的一天 vs In-house 的一天？⭐</div>
+<div class="q">• 工作内容和 scope 有什么不同？</div>
+<div class="q">• 以前当乙方怎么看甲方？现在呢？</div>
+</div>
+<div class="shot-tip">💡 这是视觉最震撼的场景！<br>
+画面构思：Annie 坐在金字塔边缘，镜头从侧面拍摄，背景是广袤的遗迹<br>
+可以用"站在两千年历史上聊现代职场"做开场</div>
+</div>
+
+<div class="shot">
+<div class="shot-header">
+<span class="shot-type">场景D · 月亮金字塔前（开阔广场）</span>
+<span class="shot-device">手机三脚架</span>
+</div>
+<div class="shot-desc">在月亮金字塔前的广场，双人站立或坐在台阶上</div>
+<div class="shot-questions">
+<div class="label">💬 适合的问题</div>
+<div class="q">• 什么样的人适合 Agency？什么样的人适合 In-house？</div>
+<div class="q">• 给想入行的人一句话建议？</div>
+</div>
+<div class="shot-tip">💡 这里人相对少，适合需要安静氛围的总结性问题</div>
+</div>
+
+</div>
+</details>
+
+<!-- Day 4 场景 -->
+<details class="scene" open>
+<summary>
+<div class="scene-header">
+<span class="scene-icon">🌋</span>
+<div class="scene-info">
+<h3>Day 4 · 火山徒步</h3>
+<p>登山途中 / 目标点 / 云海背景</p>
+</div>
+<span class="scene-tag">高潮场景</span>
+</div>
+</summary>
+<div class="scene-body">
+
+<div class="shot">
+<div class="shot-header">
+<span class="shot-type">场景E · 火山登山途中（行走采访）</span>
+<span class="shot-device">Pocket 3 跟拍</span>
+</div>
+<div class="shot-desc">在海拔较高的登山路上，边走边聊，喘息感真实</div>
+<div class="shot-questions">
+<div class="label">💬 适合的问题</div>
+<div class="q">• 做 Agency 和做 In-house，需要的核心能力一样吗？</div>
+<div class="q">• 转型最难适应的是什么？</div>
+</div>
+<div class="shot-tip">💡 利用登山的挑战感，隐喻职业转型的"爬坡"过程<br>
+可以开玩笑："这个问题就像爬这座山一样难回答"</div>
+</div>
+
+<div class="shot">
+<div class="shot-header">
+<span class="shot-type">场景F · 休息站（坐下深聊）</span>
+<span class="shot-device">手机</span>
+</div>
+<div class="shot-desc">在休息补给的时候，找个有风景的位置坐下</div>
+<div class="shot-questions">
+<div class="label">💬 适合的问题</div>
+<div class="q">• 在 Agency 服务客户 vs 在甲方管理 Agency，心态有变化吗？</div>
+<div class="q">• 有没有觉得"早知道当初就..."的时刻？</div>
+</div>
+<div class="shot-tip">💡 休息时人会更放松，容易说出真心话</div>
+</div>
+
+<div class="shot" style="border:1px solid #ff2442">
+<div class="shot-header">
+<span class="shot-type">场景G · 火山观景点/登顶 ⭐最佳收尾</span>
+<span class="shot-device">Pocket 3 + 手机</span>
+</div>
+<div class="shot-desc">在最高点或最佳观景位置，云海/火山作为背景</div>
+<div class="shot-questions">
+<div class="label">💬 收尾金句问题</div>
+<div class="q">• 如果重新选，你还会先去 Agency 再转 In-house 吗？⭐</div>
+<div class="q">• 站在这里，对自己的职业选择有什么新感悟？</div>
+</div>
+<div class="shot-tip">💡 这是最有仪式感的场景！<br>
+画面构思：Annie 面对镜头，背后是壮观的火山/云海<br>
+这个回答会是整个视频的点睛之笔，多拍几条</div>
+</div>
+
+</div>
+</details>
+
+<!-- 补充场景 -->
+<details class="scene">
+<summary>
+<div class="scene-header">
+<span class="scene-icon">🏙️</span>
+<div class="scene-info">
+<h3>补充场景 · 城市碎片</h3>
+<p>咖啡馆 / 街头 / Airbnb</p>
+</div>
+<span class="scene-tag">B-Roll</span>
+</div>
+</summary>
+<div class="scene-body">
+
+<div class="shot">
+<div class="shot-header">
+<span class="shot-type">开场/片头素材</span>
+<span class="shot-device">混合</span>
+</div>
+<div class="shot-desc">在墨西哥城的咖啡馆或街头，拍摄轻松的开场介绍</div>
+<div class="shot-questions">
+<div class="label">💬 开场白</div>
+<div class="q">• "我们在墨西哥城，今天要聊一个很多人问过我的问题..."</div>
+<div class="q">• "她从阳狮跳到了宝洁，我想问问她为什么"</div>
+</div>
+</div>
+
+<div class="shot">
+<div class="shot-header">
+<span class="shot-type">转场/过渡镜头</span>
+<span class="shot-device">Pocket 3</span>
+</div>
+<div class="shot-desc">墨西哥城街景、彩色建筑、当地特色作为视觉过渡</div>
+<div class="shot-tip">💡 这些画面可以用来垫在问题之间，让节奏不那么紧凑</div>
+</div>
+
+<div class="shot">
+<div class="shot-header">
+<span class="shot-type">结尾花絮</span>
+<span class="shot-device">手机</span>
+</div>
+<div class="shot-desc">两人在旅途中的自然互动、笑场、有趣瞬间</div>
+<div class="shot-tip">💡 展示真实友谊，让访谈不那么"采访感"</div>
+</div>
+
+</div>
+</details>
+
+</section>
+
+<!-- 拍摄时间线 -->
+<section class="section">
+<h2 class="section-title"><span class="icon">⏱️</span>拍摄时间规划</h2>
+
+<div class="timeline">
+<h3>Day 2 · 金字塔日</h3>
+<div class="timeline-item">
+<div class="time">9:00</div>
+<div class="content"><strong>亡灵大道</strong> - 行走采访，拍摄开场介绍和基础问题</div>
+</div>
+<div class="timeline-item">
+<div class="time">10:00</div>
+<div class="content"><strong>太阳金字塔攀登中</strong> - 休息点采访，聊转型原因</div>
+</div>
+<div class="timeline-item">
+<div class="time">10:30</div>
+<div class="content"><strong>太阳金字塔顶 ⭐</strong> - 核心访谈，拍摄最重要的对比问题</div>
+</div>
+<div class="timeline-item">
+<div class="time">12:00</div>
+<div class="content"><strong>月亮金字塔前</strong> - 总结性问题，建议类内容</div>
+</div>
+</div>
+
+<div class="timeline">
+<h3>Day 4 · 火山日</h3>
+<div class="timeline-item">
+<div class="time">8:00</div>
+<div class="content"><strong>登山途中</strong> - 边走边聊能力要求、转型困难</div>
+</div>
+<div class="timeline-item">
+<div class="time">9:30</div>
+<div class="content"><strong>休息站</strong> - 坐下深聊心态变化</div>
+</div>
+<div class="timeline-item">
+<div class="time">11:00</div>
+<div class="content"><strong>观景点/登顶 ⭐</strong> - 收尾金句，最有仪式感的回答</div>
+</div>
+</div>
+</section>
+
+<!-- 后期剪辑建议 -->
+<section class="section">
+<h2 class="section-title"><span class="icon">✂️</span>后期剪辑建议</h2>
+
+<div class="editing">
+<h3>视频结构</h3>
+
+<div class="edit-item">
+<div class="label">0:00-0:15 · 开场钩子</div>
+<div class="text">Annie 在金字塔顶说的某句金句（先放结论吸引人）<br>
+例如："在 Agency 你是在帮别人实现想法，在 In-house 你是那个有想法的人"</div>
+</div>
+
+<div class="edit-item">
+<div class="label">0:15-0:30 · 嘉宾介绍</div>
+<div class="text">快速介绍 Annie 背景：阳狮 Director → P&G Senior Manager<br>
+配合墨西哥城街景/两人走路的画面</div>
+</div>
+
+<div class="edit-item">
+<div class="label">0:30-2:00 · 核心对比</div>
+<div class="text">Agency vs In-house 的日常、scope、工作节奏对比<br>
+穿插金字塔攀登、亡灵大道的画面</div>
+</div>
+
+<div class="edit-item">
+<div class="label">2:00-3:00 · 深度洞察</div>
+<div class="text">甲乙方视角转换、能力要求差异<br>
+使用火山登山的画面，隐喻职业"攀登"</div>
+</div>
+
+<div class="edit-item">
+<div class="label">3:00-3:30 · 金句收尾</div>
+<div class="text">火山顶/金字塔顶的收尾问题<br>
+"如果重新选..."的回答 + 一句话建议</div>
+</div>
+
+<div class="edit-item">
+<div class="label">3:30-3:45 · 结尾</div>
+<div class="text">两人在壮观风景前的合影/挥手<br>
+引导关注 + 下期预告</div>
+</div>
+</div>
+
+<div class="editing" style="margin-top:16px">
+<h3>剪辑技巧</h3>
+
+<div class="edit-item">
+<div class="label">🎵 配乐</div>
+<div class="text">轻快的拉丁/墨西哥风格 BGM 作为背景，音量压低<br>
+金句出现时可以短暂静音或换成更有力量感的音乐</div>
+</div>
+
+<div class="edit-item">
+<div class="label">📝 字幕</div>
+<div class="text">关键对比用<strong>分屏字幕</strong>：左边 Agency / 右边 In-house<br>
+金句用<strong>大字突出</strong>，配合画面定格</div>
+</div>
+
+<div class="edit-item">
+<div class="label">🎨 视觉</div>
+<div class="text">可以加入简单的图标/插画辅助解释<br>
+例如：Agency = 服务多个客户（多个 logo）/ In-house = 专注一个品牌</div>
+</div>
+
+<div class="edit-item">
+<div class="label">⏱️ 节奏</div>
+<div class="text">问题之间用 2-3 秒的风景空镜过渡<br>
+不要让访谈连续太久，穿插 B-Roll 让观众眼睛休息</div>
+</div>
+</div>
+</section>
+
+<!-- 小红书发布建议 -->
+<section class="section">
+<h2 class="section-title"><span class="icon">📱</span>小红书发布建议</h2>
+
+<div class="editing">
+<h3>标题选项</h3>
+<div class="edit-item">
+<div class="text">
+• 在金字塔上，聊了聊 Agency 和 In-house 的区别<br>
+• 阳狮 Director 跳槽宝洁，她后悔了吗？<br>
+• Agency vs In-house，到底选哪个？｜墨西哥城采访<br>
+• 从乙方跳到甲方，最大的变化是什么？
+</div>
+</div>
+
+<h3 style="margin-top:16px">封面建议</h3>
+<div class="edit-item">
+<div class="text">
+<strong>选项1：</strong>Annie 在金字塔顶的照片 + 大字"Agency vs In-house"<br>
+<strong>选项2：</strong>分屏设计，左边写 Agency 特点，右边写 In-house 特点<br>
+<strong>选项3：</strong>Annie 的职业路径：阳狮 logo → 箭头 → 宝洁 logo
+</div>
+</div>
+
+<h3 style="margin-top:16px">话题标签</h3>
+<div class="edit-item">
+<div class="text">
+#Marketing #市场营销 #广告行业 #职业规划 #加拿大求职 #宝洁 #阳狮 #Agency #Inhouse #职场真相 #蛋壳求职 #墨西哥
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+📹 蛋壳求职百科 · 岗位真相实验室<br>
+Agency vs In-house Marketing · 墨西哥城特别篇<br><br>
+祝拍摄顺利！🇲🇽
+</footer>
+
+</body>
+</html>
